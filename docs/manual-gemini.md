@@ -1,4 +1,4 @@
-# AI Image Bridge 0.4.3: Gemini API setup / Gemini API準備マニュアル
+# AI Image Bridge 0.4.4: Gemini API setup / Gemini API準備マニュアル
 
 Checked 2026-11-14. Google account availability, billing, and model access vary by account and region. / 2026年11月14日確認。アカウントや地域によって利用可否、課金、モデルへのアクセスが異なります。
 
@@ -24,10 +24,12 @@ Sources: [Billing](https://ai.google.dev/gemini-api/docs/billing), [Pricing](htt
 
 1. Select Gemini and paste the key into the masked key field. / Geminiを選び、伏字のキー欄へ貼り付けます。
 2. Retrieve models and confirm recognition. An empty supported-model list is not a successful connection for this app. / モデルを取得して認識を確認します。対応モデル一覧が空なら、このアプリで使える接続の確認は完了していません。
-3. Select an available image model. The app requests 4K for supported models; older 2.5 image models use model-defined resolution. / 利用できる画像モデルを選びます。対応モデルでは4K、旧2.5画像モデルではモデル規定の解像度を使います。
+3. Select Nano Banana 3 when it is available in the image model list. The app requests 4K for supported models; older 2.5 image models use model-defined resolution. / 画像モデル一覧にNano Banana 3が表示されたら選びます。対応モデルでは4K、旧2.5画像モデルではモデル規定の解像度を使います。
 4. Generate once on a saved test layer with a short instruction. Inspect the preview before applying. / 保存済みのテストレイヤーで短い指示を1回生成し、プレビューを見てから適用します。
 
 Model retrieval and paid image generation are separate checks. Keys remain only in the host process; reenter after CLIP STUDIO PAINT restarts. / モデル取得と有料画像生成は別の確認です。キーはホストのメモリだけに保持し、CLIP STUDIO PAINT再起動後は再入力します。
+
+For large edits, AI Image Bridge scales the canvas, location guide and references to fit the upload budget. The canvas and guide keep matching proportions, and the requested output can still be 4K. / 大きな画像の編集時は、原画・位置ガイド・参考画像の送信用コピーを縮小します。原画と位置ガイドは同じ比率を保ち、出力は4Kを選べます。
 
 ## Troubleshooting / エラーの確認
 

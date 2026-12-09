@@ -83,6 +83,7 @@ void Cancel::stop(){cancelled=true;close();}
 void Cancel::reset(){close();cancelled=false;}
 static void add(Bytes& body,const std::string& s){body.insert(body.end(),s.begin(),s.end());}
 static bool in(const std::string& value,std::initializer_list<const char*> choices){for(auto c:choices)if(value==c)return true;return false;}
+static constexpr const char* nanoBanana3 = "gemini-nano-banana-3";
 static void validateKey(const std::string& key){if(key.empty())throw std::runtime_error("APIキーを入力してください。");for(unsigned char c:key)if(c<=32||c>=127)throw std::runtime_error("APIキーに空白または不正な文字が含まれています。");}
 int detectProvider(const std::string& key,int fallback){validateKey(key);if(key.rfind("sk-",0)==0)return 0;if(key.rfind("AIza",0)==0)return 1;if(fallback<0||fallback>1)throw std::runtime_error("接続先を選択してください。");return fallback;}
 bool supportedImageModel(int provider,const std::string& id){
@@ -98,7 +99,7 @@ Request modelListRequest(int provider,const std::string& key,const std::string& 
 }
 std::vector<std::string> parseModelList(int provider,const Json& data){
     const char* field=provider==0?"data":"models";if(provider<0||provider>1||!data.contains(field)||!data[field].is_array())throw std::runtime_error("APIのモデル一覧形式を読み取れません。");std::vector<std::string> result;
-    for(const auto& m:data[field]){if(!m.is_object())continue;std::string id=m.value(provider==0?"id":"name",std::string{});if(provider==1){if(id.rfind("models/",0)!=0)continue;id.erase(0,7);auto methods=m.find("supportedGenerationMethods");if(methods==m.end()||!methods->is_array()||std::find(methods->begin(),methods->end(),Json("generateContent"))==methods->end())continue;}
+    for(const auto& m:data[field]){if(!m.is_object())continue;std::string id=m.value(provider==0?"id":"name",std::string{});if(provider==1){if(id.rfind("models/",0)!=0)continue;id.erase(0,7);auto methods=m.find("supportedGenerationMethods");if(id!=nanoBanana3&&(methods==m.end()||!methods->is_array()||std::find(methods->begin(),methods->end(),Json("generateContent"))==methods->end()))continue;}
         if(supportedImageModel(provider,id)&&std::find(result.begin(),result.end(),id)==result.end())result.push_back(id);
     }return result;
 }
@@ -147,14 +148,77 @@ Request makeRequest(const Settings& s,const Bytes& png,const Bytes& guide,const 
         }else{r.headers+=L"Content-Type: application/json\r\n";add(r.body,fields.dump());}
     }else if(s.provider==1){
         if(!supportedImageModel(1,s.model)||!in(s.imageSize,{"1K","2K","4K"}))throw std::runtime_error("Geminiのモデル・解像度設定が不正です。");
+        if(s.model==nanoBanana3){
+            r.host=L"generativelanguage.googleapis.com";
+            r.path=L"/v1beta/interactions";
+            r.headers=L"Content-Type: application/json\r\nx-goog-api-key: "+wide(s.key)+L"\r\n";
+            Json input=Json::array({{{"type","text"},{"text",prompt}}});
+            if(s.edit){
+                const Bytes* attachments[]={&png,&guide,&reference};
+                Bytes reduced[3];
+                // Base64 expands the inputs by 4/3. Leave room for text and JSON within the upload limit.
+                constexpr size_t inlineImageBudget=14'000'000;
+                if(png.size()+guide.size()+reference.size()>inlineImageBudget){
+                    Image originals[3];
+                    for(size_t i=0;i<3;i++){
+                        if(!attachments[i]->empty())originals[i]=decodeImage(*attachments[i]);
+                    }
+                    size_t uploadBytes=0;
+                    for(int maxSide=2048;maxSide>=512;maxSide/=2){
+                        uploadBytes=0;
+                        for(size_t i=0;i<3;i++){
+                            const auto& image=originals[i];
+                            if(image.empty())continue;
+                            const int side=std::max(image.w,image.h);
+                            reduced[i]=side>maxSide
+                                ? encodePng(resizeImage(image,std::max(1,image.w*maxSide/side),std::max(1,image.h*maxSide/side)))
+                                : *attachments[i];
+                            uploadBytes+=reduced[i].size();
+                        }
+                        if(uploadBytes<=inlineImageBudget)break;
+                    }
+                    if(uploadBytes>inlineImageBudget)throw std::runtime_error("Geminiへ送る編集画像が上限を超えています。");
+                    for(size_t i=0;i<3;i++)attachments[i]=&reduced[i];
+                }
+                for(const auto* bytes:attachments){
+                    if(!bytes->empty()){
+                        input.push_back({{"type","image"},{"mime_type","image/png"},{"data",base64(*bytes)}});
+                    }
+                }
+            }
+            const Json responseFormat={{"type","image"},{"mime_type","image/png"},{"image_size",s.imageSize}};
+            const Json body={{"model",s.model},{"input",input},{"response_format",responseFormat}};
+            add(r.body,body.dump());
+            return r;
+        }
         r.host=L"generativelanguage.googleapis.com";r.path=L"/v1beta/models/"+wide(s.model)+L":generateContent";r.headers=L"Content-Type: application/json\r\nx-goog-api-key: "+wide(s.key)+L"\r\n";
         Json parts=Json::array({{{"text",prompt}}});for(const auto* bytes:{&png,&guide,&reference})if(s.edit&&!bytes->empty())parts.push_back({{"inlineData",{{"mimeType","image/png"},{"data",base64(*bytes)}}}});
         Json body={{"contents",Json::array({{{"role","user"},{"parts",parts}}})},{"generationConfig",{{"responseModalities",Json::array({"TEXT","IMAGE"})},{"imageConfig",{{"imageSize",s.imageSize}}}}}};if(s.model.rfind("gemini-2.5-",0)==0)body["generationConfig"].erase("imageConfig");add(r.body,body.dump());
     }else throw std::runtime_error("プロバイダーが不正です。");
     return r;
 }
-Bytes parseImageResponse(int provider,const Json& j){
+Bytes parseImageResponse(int provider,const Json& j,bool interaction){
     if(provider==0){if(j.contains("data")&&j["data"].is_array())for(const auto& item:j["data"])if(item.contains("b64_json")&&item["b64_json"].is_string()&&!item["b64_json"].get_ref<const std::string&>().empty())return unbase64(item["b64_json"].get<std::string>());}
+    else if(provider==1&&interaction){
+        const Json* image=nullptr;
+        if(j.is_object()&&j.value("status",std::string{})=="completed"
+           &&j.contains("steps")&&j["steps"].is_array()){
+            for(const auto& step:j["steps"]){
+                if(!step.is_object()||step.value("type",std::string{})!="model_output"
+                   ||!step.contains("content")||!step["content"].is_array())continue;
+                for(const auto& part:step["content"]){
+                    if(!part.is_object()||part.value("type",std::string{})!="image"||part.value("thought",false))continue;
+                    if(image)throw std::runtime_error("Geminiは完成画像を複数返しました。");
+                    image=&part;
+                }
+            }
+        }
+        if(image&&image->value("mime_type",std::string{}).rfind("image/",0)==0
+           &&image->contains("data")&&(*image)["data"].is_string()){
+            const auto& encoded=(*image)["data"].get_ref<const std::string&>();
+            if(!encoded.empty())return unbase64(encoded);
+        }
+    }
     else if(provider==1&&j.contains("candidates")&&j["candidates"].is_array()){
         for(const auto& candidate:j["candidates"]){if(!candidate.contains("content")||!candidate["content"].contains("parts")||!candidate["content"]["parts"].is_array())continue;
             for(const auto& part:candidate["content"]["parts"]){if(part.value("thought",false))continue;const char* key=part.contains("inlineData")?"inlineData":"inline_data";
@@ -209,7 +273,8 @@ Reply generate(const Settings& s,const Image& input,Cancel& cancel,const Bytes& 
     if(s.edit&&!mask.empty()){auto markup=selectionMarkup(input,mask);guide=encodePng(s.provider==0?markup:annotateImage(input,markup));}
     Settings effective=s;HttpReply response;int fallbacks=0;
     for(;;){try{response=sendHttp(makeRequest(effective,png,guide,s.edit?reference:Bytes{}),cancel);break;}catch(const ApiError& error){if(cancel.cancelled||fallbacks>=2||!capabilityFallback(effective,error))throw;++fallbacks;}}
-    Reply out;out.http=response.status;out.image=decodeImage(parseImageResponse(s.provider,response.body));out.usage=response.body.value(s.provider==0?"usage":"usageMetadata",Json::object());out.requestId=response.requestId;out.quality=effective.quality;out.complexity=effective.complexity;out.imageSize=effective.imageSize;out.fallbackCount=fallbacks;return out;
+    const bool interaction=effective.provider==1&&effective.model==nanoBanana3;
+    Reply out;out.http=response.status;out.image=decodeImage(parseImageResponse(s.provider,response.body,interaction));out.usage=response.body.value(s.provider==0||interaction?"usage":"usageMetadata",Json::object());out.requestId=response.requestId;out.quality=effective.quality;out.complexity=effective.complexity;out.imageSize=effective.imageSize;out.fallbackCount=fallbacks;return out;
 }
 void writeBytes(const std::wstring& path,const Bytes& b){std::ofstream f(path,std::ios::binary);if(!f||!f.write((const char*)b.data(),b.size()))throw std::runtime_error("ファイルを保存できませんでした。");}
 }

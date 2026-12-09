@@ -1,4 +1,6 @@
-# AI Image Bridge 0.4.3: Plugin manual / プラグインマニュアル
+# AI Image Bridge 0.4.4: Plugin manual / プラグインマニュアル
+
+The Gemini model menu offers Nano Banana 3 when your project has access. / プロジェクトで使える場合、Geminiモデルの一覧にNano Banana 3が表示されます。
 
 ## Before installing / 導入前
 

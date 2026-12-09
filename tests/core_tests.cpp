@@ -89,6 +89,28 @@ int main(int argc,char** argv){try{
     s.imageSize="2K";auto guidePng=encodePng(guide);req=makeRequest(s,png,guidePng,encodePng(annotated));j=Json::parse(req.body);auto parts=j["contents"][0]["parts"];require(parts.size()==4&&parts[1]["inlineData"]["data"]==base64(png)&&parts[2]["inlineData"]["data"]==base64(guidePng)&&parts[3]["inlineData"]["data"]==base64(encodePng(annotated)),"Gemini source guide reference order");require(j["generationConfig"]["imageConfig"]["imageSize"]=="2K","Gemini resolution honored");s.imageSize="8K";rejects([&]{makeRequest(s,png);},"unsupported Gemini resolution rejected");s.imageSize="1K";
     Json gem={{"candidates",Json::array({{{"content",{{"parts",Json::array({{{"thought",true},{"inlineData",{{"mimeType","image/png"},{"data","bad"}}}},{{"text","explanation"}},{{"inlineData",{{"mimeType","image/png"},{"data",base64(png)}}}}})}}}}})}};
     require(parseImageResponse(1,gem)==png,"ignore thinking images, use final image");rejects([]{parseImageResponse(1,{{"promptFeedback",{{"blockReason","SAFETY"}}}});},"blocked Gemini response rejected");
+    auto currentModels=parseModelList(1,{{"models",Json::array({
+        {{"name","models/gemini-nano-banana-2.1"},{"supportedGenerationMethods",Json::array({"generateContent"})}},
+        {{"name","models/gemini-nano-banana-3"}},
+        {{"name","models/gemini-image-unknown"}}
+    })}});
+    orderImageModels(1,currentModels);
+    require(currentModels.size()==2&&currentModels.front()=="gemini-nano-banana-3","discover and prioritize the supported Interactions model");
+    s.model="gemini-nano-banana-3";s.imageSize="2K";
+    const auto modern=makeRequest(s,png,guidePng,png);
+    const auto modernBody=Json::parse(modern.body);
+    require(modern.path==L"/v1beta/interactions"&&modernBody["model"]==s.model,"Nano Banana 3 uses Interactions");
+    require(modernBody["response_format"]["image_size"]=="2K"&&modernBody["response_format"]["mime_type"]=="image/png","requested size and PNG preserved");
+    const auto& modernInput=modernBody["input"];
+    require(modernInput.size()==4&&modernInput[1]["data"]==base64(png)&&modernInput[2]["data"]==base64(guidePng)&&modernInput[3]["data"]==base64(png),"Nano Banana 3 keeps canvas, guide and reference in order");
+    const Json imagePart={{"type","image"},{"mime_type","image/png"},{"data",base64(png)}};
+    Json interaction={{"status","completed"},{"steps",Json::array({
+        {{"type","thought"},{"content",Json::array({{{"type","image"},{"data","aWdub3Jl"}}})}},
+        {{"type","model_output"},{"content",Json::array({imagePart})}}
+    })}};
+    require(parseImageResponse(1,interaction,true)==png,"Nano Banana 3 uses only the final completed image");
+    interaction["status"]="in_progress";
+    rejects([&]{parseImageResponse(1,interaction,true);},"unfinished image rejected");
     s.provider=3;rejects([&]{makeRequest(s,png);},"unknown provider rejected");
     for(auto area:{std::pair<int,int>{1280,720},{800,600},{1920,1080}}){double f=fitClientScale(1560,1240,area.first,area.second,32,78);require(1560*f+32<=area.first-39 && 1240*f+78<=area.second-39,"scaled client plus native frame fits workarea");}
     require(!emergencyStopVisible(false,false),"startup without session key hides stop");

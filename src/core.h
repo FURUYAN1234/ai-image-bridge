@@ -56,7 +56,7 @@ Image decodeImage(const Bytes& bytes);
 Image resizeImage(const Image& image,int width,int height);
 Image blendSelection(const Image& original,const Image& generated,const Bytes& mask,bool alphaLocked=false);
 Request makeRequest(const Settings& s,const Bytes& png,const Bytes& guide={},const Bytes& reference={});
-Bytes parseImageResponse(int provider,const Json& response);
+Bytes parseImageResponse(int provider,const Json& response,bool interaction=false);
 Reply generate(const Settings& s,const Image& input,Cancel& cancel,const Bytes& mask={},const Bytes& reference={});
 Image readImageFile(const std::wstring& path);
 void writeBytes(const std::wstring& path,const Bytes& bytes);
