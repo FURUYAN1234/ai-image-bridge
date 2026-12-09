@@ -43,5 +43,5 @@ constexpr AibHostInt kAibHostFilterRunProcessResultExit = 259;
 #define AibHostFilterRunSetProgressTotal(suite, ...) ((suite)->filterRunRecord->setProgressTotalProc(__VA_ARGS__))
 #define AibHostFilterRunUpdateDestinationOffscreenRect(suite, ...) ((suite)->filterRunRecord->updateDestinationOffscreenRectProc(__VA_ARGS__))
 #define AIB_HOST_CALLBACK __cdecl
-#define AIB_HOST_VARIANT_W L"Unofficial SDK"
+#define AIB_HOST_VARIANT_W L"Compatibility SDK"
 extern "C" __declspec(dllexport) void __cdecl TriglavPluginCall(AibHostInt*, AibHostPtr*, AibHostInt, AibHostServer*, AibHostPtr);

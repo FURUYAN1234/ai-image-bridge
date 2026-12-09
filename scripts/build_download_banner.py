@@ -10,7 +10,7 @@ a=argparse.ArgumentParser();a.add_argument('--output',type=Path,default=ROOT/'do
 ASSETS=args.output;ASSETS.mkdir(parents=True,exist_ok=True)
 S=2
 BASE='https://github.com/FURUYAN1234/ai-image-bridge'
-specs=[('download-button','#0e1d30','#ffffff','#65e3ee','ZIP','ダウンロード','Download Windows x64 ZIP',f'{VERSION} · Unofficial SDK / 非公式SDK版',f'{BASE}/releases/download/v{VERSION}/AI-Image-Bridge-{VERSION}-Windows-x64.zip')]
+specs=[('download-button','#0e1d30','#ffffff','#65e3ee','ZIP','ダウンロード','Download Windows x64 ZIP',f'{VERSION} · Compatibility SDK / 互換SDK版',f'{BASE}/releases/download/v{VERSION}/AI-Image-Bridge-{VERSION}-Windows-x64.zip')]
 fontdir=Path('C:/Windows/Fonts') if Path('C:/Windows/Fonts').exists() else Path('/mnt/c/Windows/Fonts')
 font=lambda n,b=False:ImageFont.truetype(str(fontdir/('meiryob.ttc' if b else 'meiryo.ttc')),n*S)
 metadata=PngImagePlugin.PngInfo();metadata.add_text('Version',VERSION)

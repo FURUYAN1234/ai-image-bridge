@@ -28,7 +28,7 @@ def verify(root):
         if Path(name).is_absolute() or '..' in Path(name).parts or '\\' in name: raise ValueError('Unsafe manifest path')
         if digest(actual[name])!=want: raise ValueError(f'Checksum mismatch: {name}')
     manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8-sig'))
-    if manifest['name']!='AI Image Bridge' or manifest['version']!=VERSION or manifest['variant'] not in ('unofficial','official'): raise ValueError('Invalid identity')
+    if manifest['name']!='AI Image Bridge' or manifest['version']!=VERSION or manifest['variant']!='unofficial': raise ValueError('Invalid identity')
     if png_banner_version(root/'docs/assets/download-button.png')!=manifest['version']: raise ValueError('Stale download-banner version')
     mf=manifest['files']
     if set(mf)!=set(actual)-{'manifest.json','SHA256SUMS.json'}: raise ValueError('Plugin manifest inventory mismatch')

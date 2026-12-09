@@ -10,7 +10,7 @@ No local GPU model, Python, or ComfyUI is required. Bring your own API key with 
 
 Click an image button to open the download or guide. / 画像ボタンをクリックすると、ダウンロードや案内を開きます。
 
-[![ダウンロード / Download Windows x64 ZIP — AI Image Bridge — 0.4.4 · Unofficial SDK / 非公式SDK版](docs/assets/download-button.png)](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.4/AI-Image-Bridge-0.4.4-Windows-x64.zip)
+[![ダウンロード / Download Windows x64 ZIP — AI Image Bridge — 0.4.4 · Compatibility SDK / 互換SDK版](docs/assets/download-button.png)](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.4/AI-Image-Bridge-0.4.4-Windows-x64.zip)
 
 [![note記事を読む / Read the note article — AI Image Bridge — Features & examples / 特徴・作例・始め方](docs/assets/note-article-button.png)](https://note.com/happy_duck780/n/n6747a089fce7)
 
@@ -77,10 +77,11 @@ The model receives the whole layer. The pink hint indicates an approximate posit
 
 | Edition / 版 | Download or route / 入手先と経路 | Status / 状況 |
 | --- | --- | --- |
-| Unofficial SDK build / 非公式SDK版 | [Download ZIP / ZIPを取得](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.4/AI-Image-Bridge-0.4.4-Windows-x64.zip) · [Release / リリース](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4) · [Source / ソース](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
-| CELSYS official SDK build / CELSYS公式SDK版 | Not distributed. / 配布していません。 | The v0.4.0 build was not selected for publication in the CLIP STUDIO plugin store. Only the unofficial SDK build is publicly distributed on GitHub. / v0.4.0はCLIP STUDIOのプラグインストアでの公開見送りとなりました。GitHubで公開配布しているのは非公式SDK版のみです。 |
+| Compatibility SDK build / 互換SDK版 | [Download ZIP / ZIPを取得](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.4/AI-Image-Bridge-0.4.4-Windows-x64.zip) · [Release / リリース](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4) · [Source / ソース](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
 
-The public unofficial build uses the independently published SDPlugin interface, not CELSYS SDK files. Do not distribute the official SDK build through the unofficial repository. / 公開用の非公式SDK版は、別途公開されているSDPluginインターフェースを使用し、CELSYSのSDKファイルを含めません。公式SDK版を非公式版のリポジトリへ混ぜて配布しないでください。
+The Windows release uses the independently published SDPlugin compatibility interface. Install.cmd validates the release manifest and the Compatibility SDK identity embedded in the plug-in. / Windows版は公開されているSDPlugin互換インターフェースを使います。Install.cmdは配布マニフェストとプラグイン本体の互換SDK識別情報を確認します。
+
+The earlier v0.4.0 submission to the CLIP STUDIO plug-in store was declined. / 以前のv0.4.0はCLIP STUDIOのプラグインストアで公開見送りとなりました。
 
 ## Requirements / 必要な環境
 
@@ -100,7 +101,7 @@ A ChatGPT subscription does not include OpenAI API usage. API requests can incur
 1. Save open work and exit CLIP STUDIO PAINT. / 作業を保存し、CLIP STUDIO PAINTを終了します。
 2. Download `AI-Image-Bridge-0.4.4-Windows-x64.zip` from the [v0.4.4 release](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4) and extract the entire ZIP into a new folder. / [v0.4.4のRelease](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4)から`AI-Image-Bridge-0.4.4-Windows-x64.zip`を取得し、新しいフォルダーへ全体を展開します。
 3. Double-click `Install.cmd` and follow its prompts. Keep the bundled license files with the plugin. / `Install.cmd`を実行して案内に従います。同梱のライセンスファイルもプラグインと一緒に配置してください。
-4. Start CLIP STUDIO PAINT and open `Filter → AI Image Bridge (Unofficial SDK) → AI image editor...`. / CLIP STUDIO PAINTを起動し、`フィルター → AI Image Bridge (Unofficial SDK) → AI画像編集...`を開きます。
+4. Start CLIP STUDIO PAINT and open `Filter → AI Image Bridge (Compatibility SDK) → AI image editor...`. / CLIP STUDIO PAINTを起動し、`フィルター → AI Image Bridge (Compatibility SDK) → AI画像編集...`を開きます。
 5. Enter an API key and use the model-retrieval button. Confirm that image models appear before generating. / APIキーを入力してモデル取得ボタンを押し、画像モデルが表示されてから生成します。
 
 For updates, save your work and exit CLIP STUDIO PAINT. Download and fully extract the ZIP for the version you want from GitHub Releases, then double-click the `Install.cmd` included in that ZIP. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 更新するときは、作業を保存してCLIP STUDIO PAINTを終了します。GitHub Releasesから更新したい版のZIPをダウンロードして全体を展開し、その中の`Install.cmd`をダブルクリックします。同じSDK版なら、旧版を先にアンインストールせずに上書き更新できます。再起動後はAPIキーを入力し直してください。

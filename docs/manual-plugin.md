@@ -6,14 +6,14 @@ The Gemini model menu offers Nano Banana 3 when your project has access. / プ�
 
 AI Image Bridge edits the current color raster layer in CLIP STUDIO PAINT using your own OpenAI or Gemini API account. API charges apply. No Python, ComfyUI, or local GPU model is required. / AI Image Bridgeは、ご自身のOpenAIまたはGemini APIでCLIP STUDIO PAINTの現在のカラーラスターレイヤーを編集します。API利用料金が必要です。Python、ComfyUI、ローカルGPUモデルは不要です。
 
-The public package is the unofficial SDK edition only. The official SDK v0.4.0 build was not selected for publication in the CLIP STUDIO plugin store and is not distributed. / 公開パッケージは非公式SDK版のみです。公式SDK版v0.4.0はCLIP STUDIOのプラグインストアでの公開見送りとなり、配布していません。
+The Windows ZIP contains the Compatibility SDK edition. Install.cmd verifies that it matches the plug-in binary. / Windows ZIPには互換SDK版を収録しています。Install.cmdは配布情報とプラグイン本体が一致することを確認します。
 
 ## Install and update / 導入と更新
 
 1. Save your work and exit CLIP STUDIO PAINT. / 作業を保存してCLIP STUDIO PAINTを終了します。
 2. Extract the whole release ZIP and double-click `Install.cmd`. / 配布ZIP全体を展開し、`Install.cmd`をダブルクリックします。
 3. The plugin and PDFs are installed under `%APPDATA%\CELSYSUserData\CELSYS\CLIPStudioModule\PlugIn\PAINT\AIImageBridge`. / このフォルダーへプラグインとPDFを配置します。
-4. Restart the host and select `Filter → AI Image Bridge (Unofficial SDK) → AI image editor...` / ホストを起動し、`フィルター → AI Image Bridge (Unofficial SDK) → AI画像編集...`を開きます。
+4. Restart the host and select `Filter → AI Image Bridge (Compatibility SDK) → AI image editor...` / ホストを起動し、`フィルター → AI Image Bridge (Compatibility SDK) → AI画像編集...`を開きます。
 
 The installer retains an old CloudImage installation under `%LOCALAPPDATA%\AIImageBridge\backups`. Save and exit before every update. API keys are not transferred across a host restart. / 旧CloudImageは`%LOCALAPPDATA%\AIImageBridge\backups`へ退避します。更新時も保存して終了してください。ホストを再起動するとAPIキーは引き継ぎません。
 

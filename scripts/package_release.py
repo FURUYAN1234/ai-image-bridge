@@ -1,4 +1,4 @@
-"""Build an offline unofficial release package from this checkout. No publishing."""
+"""Build the offline Compatibility SDK package from this checkout."""
 from pathlib import Path
 import argparse,json,shutil,zipfile,hashlib
 from verify_package import digest,verify

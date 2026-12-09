@@ -58,11 +58,7 @@ static void models(Editor* e){auto& s=e->session;HWND h=e->hwnd;
     SetDlgItemTextW(h,ID_KEY,s.keys[s.provider].c_str());keyNote(e);refreshControls(e);
 }
 static void applyLanguage(Editor* e){HWND h=e->hwnd;int base=selection(h,ID_BASE);
-#ifdef AIB_OFFICIAL_SDK
-    constexpr auto variant=L"Official SDK";
-#else
-    constexpr auto variant=L"Unofficial SDK";
-#endif
+    const auto variant = uiLanguage ? L"Compatibility SDK" : L"互換SDK";
     SetWindowTextW(h,(std::wstring(AIB_TITLE_WIDE L" | ")+variant).c_str());
     SetDlgItemTextW(h,136,uiLanguage?L"Manuals":L"マニュアル");
     SetDlgItemTextW(h,201,tr(L"AI Image Bridge"));

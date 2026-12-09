@@ -1,6 +1,34 @@
 #include "generated_version.h"
 #include <windows.h>
 #pragma code_page(65001)
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION AIB_FILE_VERSION
+ PRODUCTVERSION AIB_FILE_VERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS VS_FF_SPECIALBUILD
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "AI Image Bridge Compatibility SDK"
+   VALUE "FileVersion", AIB_VERSION_TEXT
+   VALUE "InternalName", "AIImageBridge"
+   VALUE "OriginalFilename", "AIImageBridge.cpm"
+   VALUE "ProductName", "AI Image Bridge"
+   VALUE "ProductVersion", AIB_VERSION_TEXT
+   VALUE "SpecialBuild", "SDPlugin Compatibility SDK"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x0409, 1200
+ END
+END
+
 200 DIALOGEX 0,0,780,620
 STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION AIB_TITLE_TEXT

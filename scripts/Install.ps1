@@ -27,7 +27,8 @@ function Assert-AibPackage([string]$PackageRoot){
     $manifestPath=Join-Path $PackageRoot 'manifest.json'
     if(!(Test-Path -LiteralPath $manifestPath -PathType Leaf)){throw 'manifest.json is missing.'}
     $manifest=Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if($manifest.name -cne 'AI Image Bridge' -or $manifest.variant -cnotin @('official','unofficial') -or !$manifest.version){throw 'Invalid package identity or build variant.'}
+    if($manifest.name -cne 'AI Image Bridge' -or !$manifest.version){throw 'Invalid package identity.'}
+    if($manifest.variant -cne 'unofficial'){throw 'Only the AI Image Bridge Compatibility SDK package can be installed.'}
     foreach($relative in $script:AibKnownFiles){
         $path=Join-Path $PackageRoot $relative
         if(!(Test-Path -LiteralPath $path -PathType Leaf)){throw "Required package file missing: $relative"}
@@ -37,6 +38,11 @@ function Assert-AibPackage([string]$PackageRoot){
         if($expected -notmatch '^[0-9a-fA-F]{64}$'){throw "SHA256 is missing: $relative"}
         if((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ine $expected){throw "Package checksum mismatch: $relative"}
         if($relative -eq 'AIImageBridge.cpm' -and $expected -ine $manifest.pluginSha256){throw 'Binary hash declarations disagree.'}
+    }
+    $binary=Join-Path $PackageRoot 'AIImageBridge.cpm'
+    $build=[Diagnostics.FileVersionInfo]::GetVersionInfo($binary)
+    if($build.ProductName -cne 'AI Image Bridge' -or $build.SpecialBuild -cne 'SDPlugin Compatibility SDK' -or $build.ProductVersion -cne [string]$manifest.version){
+        throw 'The plug-in binary is not the Compatibility SDK build for this version.'
     }
     return $manifest
 }

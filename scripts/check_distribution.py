@@ -8,7 +8,7 @@ def check_distribution(root=ROOT):
  version=(root/'VERSION').read_text(encoding='utf-8').strip();check_runtime(root)
  if png_banner_version(root/'docs/assets/download-button.png')!=version:raise ValueError('Stale source PNG banner')
  svg=(root/'docs/assets/download-button.svg').read_text(encoding='utf-8')
- if f'{version} · Unofficial SDK' not in svg or f'/v{version}/AI-Image-Bridge-{version}-Windows-x64.zip' not in svg:raise ValueError('Stale source SVG banner')
+ if f'{version} · Compatibility SDK' not in svg or f'/v{version}/AI-Image-Bridge-{version}-Windows-x64.zip' not in svg:raise ValueError('Stale source SVG banner')
  readme=(root/'README.md').read_text(encoding='utf-8')
  if not readme.startswith('# AI Image Bridge '+version+'\n'):raise ValueError('Stale README title')
  urls=re.findall(r'https://github.com/FURUYAN1234/ai-image-bridge/releases/(?:download|tag)/v[^)\s]+',readme)
