@@ -10,7 +10,7 @@ No local GPU model, Python, or ComfyUI is required. Bring your own API key with 
 
 Click an image button to open the download or guide. / 画像ボタンをクリックすると、ダウンロードや案内を開きます。
 
-[![ダウンロード / Download Windows x64 ZIP — AI Image Bridge — 0.4.4 · Compatibility SDK / 互換SDK版](docs/assets/download-button.png)](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.4/AI-Image-Bridge-0.4.4-Windows-x64.zip)
+[![ソースZIPを取得 / Download source ZIP — AI Image Bridge](docs/assets/download-button.png)](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip)
 
 [![note記事を読む / Read the note article — AI Image Bridge — Features & examples / 特徴・作例・始め方](docs/assets/note-article-button.png)](https://note.com/happy_duck780/n/n6747a089fce7)
 
@@ -77,7 +77,7 @@ The model receives the whole layer. The pink hint indicates an approximate posit
 
 | Edition / 版 | Download or route / 入手先と経路 | Status / 状況 |
 | --- | --- | --- |
-| Compatibility SDK build / 互換SDK版 | [Download ZIP / ZIPを取得](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.4/AI-Image-Bridge-0.4.4-Windows-x64.zip) · [Release / リリース](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4) · [Source / ソース](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
+| Compatibility SDK build / 互換SDK版 | [Source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) · [v0.4.4 release notes / v0.4.4 更新履歴](https://github.com/FURUYAN1234/ai-image-bridge/blob/v0.4.4/docs/releases/v0.4.4.md) · [GitHub repository / GitHubリポジトリ](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
 
 The Windows release uses the independently published SDPlugin compatibility interface. Install.cmd validates the release manifest and the Compatibility SDK identity embedded in the plug-in. / Windows版は公開されているSDPlugin互換インターフェースを使います。Install.cmdは配布マニフェストとプラグイン本体の互換SDK識別情報を確認します。
 
@@ -99,12 +99,12 @@ A ChatGPT subscription does not include OpenAI API usage. API requests can incur
 
 
 1. Save open work and exit CLIP STUDIO PAINT. / 作業を保存し、CLIP STUDIO PAINTを終了します。
-2. Download `AI-Image-Bridge-0.4.4-Windows-x64.zip` from the [v0.4.4 release](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4) and extract the entire ZIP into a new folder. / [v0.4.4のRelease](https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v0.4.4)から`AI-Image-Bridge-0.4.4-Windows-x64.zip`を取得し、新しいフォルダーへ全体を展開します。
-3. Double-click `Install.cmd` and follow its prompts. Keep the bundled license files with the plugin. / `Install.cmd`を実行して案内に従います。同梱のライセンスファイルもプラグインと一緒に配置してください。
+2. Download the [source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) and extract it. Build and package it on Windows by following [Build from source / ソースからビルド](#build-from-source--ソースからビルド). / ZIP全体を展開し、Windowsで「ソースからビルド」の手順に従って導入用パッケージを作ります。
+3. In the generated `release-stage` folder, double-click `Install.cmd` and follow its prompts. For an existing packaged Windows ZIP such as `AI-Image-Bridge-0.4.4-Windows-x64.zip`, extract the entire package and run its `Install.cmd`. Keep the included license files with the plugin. / 生成された `release-stage` 内の `Install.cmd` を実行します。既にWindows用パッケージZIPをお持ちの場合は、全体を展開して同梱の `Install.cmd` を実行します。ライセンスファイルもプラグインと一緒に配置してください。
 4. Start CLIP STUDIO PAINT and open `Filter → AI Image Bridge (Compatibility SDK) → AI image editor...`. / CLIP STUDIO PAINTを起動し、`フィルター → AI Image Bridge (Compatibility SDK) → AI画像編集...`を開きます。
 5. Enter an API key and use the model-retrieval button. Confirm that image models appear before generating. / APIキーを入力してモデル取得ボタンを押し、画像モデルが表示されてから生成します。
 
-For updates, save your work and exit CLIP STUDIO PAINT. Download and fully extract the ZIP for the version you want from GitHub Releases, then double-click the `Install.cmd` included in that ZIP. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 更新するときは、作業を保存してCLIP STUDIO PAINTを終了します。GitHub Releasesから更新したい版のZIPをダウンロードして全体を展開し、その中の`Install.cmd`をダブルクリックします。同じSDK版なら、旧版を先にアンインストールせずに上書き更新できます。再起動後はAPIキーを入力し直してください。
+For updates, save your work and exit CLIP STUDIO PAINT. Download and extract the source ZIP, rebuild the package, and run its `Install.cmd`. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 更新前に作業を保存し、CLIP STUDIO PAINTを終了してください。ソースZIPを取得・展開し、導入用パッケージを作り直して `Install.cmd` を実行します。同じSDK版は上書き更新でき、再起動後はAPIキーを入力し直します。
 
 To remove the plugin, exit CLIP STUDIO PAINT and run the bundled `Uninstall.cmd`. Backups and user files are retained. / 削除する場合はCLIP STUDIO PAINTを終了し、同梱の`Uninstall.cmd`を実行します。バックアップと利用者のファイルは保持します。
 
@@ -209,7 +209,7 @@ Use the top-right Manual button and choose one of the three manuals. The install
 | OpenAI setup / OpenAI API準備 | [OpenAI API Setup](docs/manuals/OpenAI-API-Setup.pdf) |
 | Gemini setup / Gemini API準備 | [Gemini API Setup](docs/manuals/Gemini-API-Setup.pdf) |
 
-The ZIP's `manuals` folder is installed under the plugin folder. The installer backs up a previous CloudImage installation under `%LOCALAPPDATA%\AIImageBridge\backups`. The public ZIP contains only the unofficial SDK edition. / ZIPの`manuals`フォルダーもプラグイン内へ配置します。旧CloudImageは`%LOCALAPPDATA%\AIImageBridge\backups`へ退避します。公開ZIPに含まれるのは非公式SDK版のみです。
+The generated Windows package’s `manuals` folder is installed under the plugin folder. The installer backs up a previous CloudImage installation under `%LOCALAPPDATA%\AIImageBridge\backups`. The generated package contains only the unofficial SDK edition. / Windows用パッケージの`manuals`フォルダーもプラグイン内へ配置します。旧CloudImageは`%LOCALAPPDATA%\AIImageBridge\backups`へ退避します。生成パッケージに含まれるのは非公式SDK版のみです。
 
 Gemini API terms require users to be at least 18, describe professional or business developer purposes rather than consumer use, and restrict availability by region. EEA, Switzerland, and UK API clients require Paid Services. Confirm your intended use before connecting. / Gemini API規約は18歳以上を条件とし、一般消費者用途ではなく業務・事業目的の開発者向け利用を定め、地域も制限しています。EEA、スイス、英国向けAPIクライアントには有料サービス条件があります。接続前にご自身の用途が条件に合うか確認してください。 [Terms / 規約](https://ai.google.dev/gemini-api/terms)
 

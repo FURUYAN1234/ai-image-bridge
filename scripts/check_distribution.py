@@ -8,12 +8,14 @@ def check_distribution(root=ROOT):
  version=(root/'VERSION').read_text(encoding='utf-8').strip();check_runtime(root)
  if png_banner_version(root/'docs/assets/download-button.png')!=version:raise ValueError('Stale source PNG banner')
  svg=(root/'docs/assets/download-button.svg').read_text(encoding='utf-8')
- if f'{version} · Compatibility SDK' not in svg or f'/v{version}/AI-Image-Bridge-{version}-Windows-x64.zip' not in svg:raise ValueError('Stale source SVG banner')
+ source_url='https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip'
+ if f'{version} · Compatibility SDK' not in svg or source_url not in svg:
+  raise ValueError('Stale source SVG banner')
  readme=(root/'README.md').read_text(encoding='utf-8')
  if not readme.startswith('# AI Image Bridge '+version+'\n'):raise ValueError('Stale README title')
- urls=re.findall(r'https://github.com/FURUYAN1234/ai-image-bridge/releases/(?:download|tag)/v[^)\s]+',readme)
- expected={f'https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v{version}/AI-Image-Bridge-{version}-Windows-x64.zip',f'https://github.com/FURUYAN1234/ai-image-bridge/releases/tag/v{version}'}
- if set(urls)!=expected:raise ValueError('Stale README release link')
+ urls=re.findall(r'https://github.com/FURUYAN1234/ai-image-bridge/(?:archive/|releases/download/)[^)\s]+',readme)
+ if urls != [source_url] * 3 or f'(https://github.com/FURUYAN1234/ai-image-bridge/blob/v{version}/docs/releases/v{version}.md)' not in readme:
+  raise ValueError('Stale README release link')
  if not (root/f'docs/releases/v{version}.md').read_text(encoding='utf-8').startswith('# AI Image Bridge '+version):raise ValueError('Stale release notes')
  for name in ['manual-plugin.md','manual-openai.md','manual-gemini.md']:
   if not (root/'docs'/name).read_text(encoding='utf-8').startswith('# AI Image Bridge '+version+':'):raise ValueError('Stale manual source: '+name)
