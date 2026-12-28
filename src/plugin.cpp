@@ -6,6 +6,24 @@
 static HINSTANCE instance;
 static cloud::SessionState session;
 static std::wstring moduleDir;
+
+// Run once on normal host initialization, outside DllMain and off the UI thread.
+static void checkForUpdate() noexcept {
+    try {
+        static bool checkedOnce = false;
+        if (checkedOnce) return;
+        checkedOnce = true;
+        const auto exe = moduleDir + L"\\BridgeUpdate.exe";
+        if (GetFileAttributesW((moduleDir+L"\\disable-auto-update.txt").c_str()) != INVALID_FILE_ATTRIBUTES) return;
+        STARTUPINFOW startup{sizeof(STARTUPINFOW)};
+        PROCESS_INFORMATION child{};
+        if (CreateProcessW(exe.c_str(), nullptr, nullptr, nullptr, FALSE,
+                           CREATE_NO_WINDOW, nullptr, moduleDir.c_str(), &startup, &child)) {
+            CloseHandle(child.hThread);
+            CloseHandle(child.hProcess);
+        }
+    } catch (...) {} // Offline or missing helper must never prevent editing.
+}
 static void checked(AibHostInt value,const char* operation){if(value!=kAibHostAPIResultSuccess)throw std::runtime_error(std::string("クリスタとの画像処理に失敗しました。\n")+operation+" ("+std::to_string(value)+")");}
 #define ok(call) checked((call),#call)
 static AibHostStringObject str(AibHostStringService* ss,const wchar_t* text){AibHostStringObject s{};ok(ss->createWithUnicodeStringProc(&s,(const AibHostUniChar*)text,(AibHostInt)wcslen(text)));return s;}
@@ -69,6 +87,7 @@ void AIB_HOST_CALLBACK TriglavPluginCall(AibHostInt* result,AibHostPtr* data,Aib
         auto ss=server->serviceSuite.stringService;auto rec=&server->recordSuite;auto host=server->hostObject;
         if(selector==kAibHostSelectorModuleInitialize){auto init=rec->moduleInitializeRecord;AibHostInt version=0;ok(init->getHostVersionProc(&version,host));if(version<kAibHostNeedHostVersion)return;
             auto id=str(ss,L"09DA77C4-49D2-4BA5-B4F5-E398F53F3A90");ok(init->setModuleIDProc(host,id));ss->releaseProc(id);ok(init->setModuleKindProc(host,kAibHostModuleSwitchKindFilter));*data=nullptr;
+            checkForUpdate();
         }else if(selector==kAibHostSelectorFilterInitialize){auto category=str(ss,L"AI Image Bridge (" AIB_HOST_VARIANT_W L")"),name=str(ss,cloud::uiLanguage?L"AI image editor...":L"AI画像編集...");ok(AibHostFilterInitializeSetFilterCategoryName(rec,host,category,'c'));ok(AibHostFilterInitializeSetFilterName(rec,host,name,'g'));ss->releaseProc(category);ss->releaseProc(name);ok(AibHostFilterInitializeSetCanPreview(rec,host,false));ok(AibHostFilterInitializeSetUseBlankImage(rec,host,true));AibHostInt target=kAibHostFilterTargetKindRasterLayerRGBAlpha;ok(AibHostFilterInitializeSetTargetKinds(rec,host,&target,1));
         }else if(selector==kAibHostSelectorFilterRun){run(result,server);return;}
         else if(selector==kAibHostSelectorModuleTerminate){for(int p=0;p<2;p++)for(auto* key:{&session.keys[p],&session.connectedKeys[p]}){if(!key->empty())SecureZeroMemory(key->data(),key->size()*sizeof(wchar_t));key->clear();}}

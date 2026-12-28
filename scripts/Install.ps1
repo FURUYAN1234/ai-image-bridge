@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param([switch]$CheckOnly,[string]$DestinationRoot,[switch]$TestMode)
 $ErrorActionPreference='Stop'
-$script:AibKnownFiles=@('AIImageBridge.cpm','manifest.json','manuals/AI-Image-Bridge-Manual.pdf','manuals/OpenAI-API-Setup.pdf','manuals/Gemini-API-Setup.pdf','LICENSE','THIRD_PARTY_NOTICES.md','licenses/SDPlugin-Unlicense.txt','licenses/nlohmann-json-MIT.txt')
+$script:AibKnownFiles=@('AIImageBridge.cpm','BridgeUpdate.exe','manifest.json','manuals/AI-Image-Bridge-Manual.pdf','manuals/OpenAI-API-Setup.pdf','manuals/Gemini-API-Setup.pdf','LICENSE','THIRD_PARTY_NOTICES.md','licenses/SDPlugin-Unlicense.txt','licenses/nlohmann-json-MIT.txt')
 function Assert-AibStopped {
     if(@(Get-Process -ErrorAction SilentlyContinue | Where-Object {$_.ProcessName -ieq 'CLIPStudioPaint'}).Count){throw 'Close CLIP STUDIO PAINT before installing or uninstalling.'}
 }

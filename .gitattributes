@@ -5,3 +5,5 @@
 *.json -text
 LICENSE -text
 vendor/** -text
+
+*.pdf binary

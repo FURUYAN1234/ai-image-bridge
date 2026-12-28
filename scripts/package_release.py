@@ -10,7 +10,7 @@ def package(stage):
  from check_distribution import check_distribution
  check_distribution(ROOT)
  if stage.exists() and any(stage.iterdir()):raise ValueError('Stage must be new or empty')
- pairs=[('build/unofficial/AIImageBridge.cpm','AIImageBridge.cpm'),('LICENSE','LICENSE'),('THIRD_PARTY_NOTICES.md','THIRD_PARTY_NOTICES.md'),('vendor/compat/LICENSE','licenses/SDPlugin-Unlicense.txt'),('vendor/LICENSE.nlohmann-json.txt','licenses/nlohmann-json-MIT.txt')]
+ pairs=[('build/unofficial/BridgeUpdate.exe','BridgeUpdate.exe'),('build/unofficial/AIImageBridge.cpm','AIImageBridge.cpm'),('LICENSE','LICENSE'),('THIRD_PARTY_NOTICES.md','THIRD_PARTY_NOTICES.md'),('vendor/compat/LICENSE','licenses/SDPlugin-Unlicense.txt'),('vendor/LICENSE.nlohmann-json.txt','licenses/nlohmann-json-MIT.txt')]
  pairs += [('scripts/'+n,n) for n in ['Install.cmd','Install.ps1','Uninstall.cmd','Uninstall.ps1']]
  pairs += [('docs/manuals/'+n,'manuals/'+n) for n in PDFS]
  pairs += [('docs/assets/'+n,'docs/assets/'+n) for n in ASSETS]

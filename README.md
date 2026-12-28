@@ -1,4 +1,4 @@
-# AI Image Bridge 0.4.4
+# AI Image Bridge 0.4.5
 
 Gemini Nano Banana 3 is selected from the available model list and uses the Interactions API for generation and editing. / 利用可能なモデルからGemini Nano Banana 3を選び、Interactions APIで生成と編集を行えます。
 
@@ -77,7 +77,7 @@ The model receives the whole layer. The pink hint indicates an approximate posit
 
 | Edition / 版 | Download or route / 入手先と経路 | Status / 状況 |
 | --- | --- | --- |
-| Compatibility SDK build / 互換SDK版 | [Source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) · [v0.4.4 release notes / v0.4.4 更新履歴](https://github.com/FURUYAN1234/ai-image-bridge/blob/v0.4.4/docs/releases/v0.4.4.md) · [GitHub repository / GitHubリポジトリ](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
+| Compatibility SDK build / 互換SDK版 | [Source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) · [v0.4.5 release notes / v0.4.5 更新履歴](https://github.com/FURUYAN1234/ai-image-bridge/blob/v0.4.5/docs/releases/v0.4.5.md) · [GitHub repository / GitHubリポジトリ](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
 
 The Windows release uses the independently published SDPlugin compatibility interface. Install.cmd validates the release manifest and the Compatibility SDK identity embedded in the plug-in. / Windows版は公開されているSDPlugin互換インターフェースを使います。Install.cmdは配布マニフェストとプラグイン本体の互換SDK識別情報を確認します。
 
@@ -100,11 +100,19 @@ A ChatGPT subscription does not include OpenAI API usage. API requests can incur
 
 1. Save open work and exit CLIP STUDIO PAINT. / 作業を保存し、CLIP STUDIO PAINTを終了します。
 2. Download the [source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) and extract it. Build and package it on Windows by following [Build from source / ソースからビルド](#build-from-source--ソースからビルド). / ZIP全体を展開し、Windowsで「ソースからビルド」の手順に従って導入用パッケージを作ります。
-3. In the generated `release-stage` folder, double-click `Install.cmd` and follow its prompts. For an existing packaged Windows ZIP such as `AI-Image-Bridge-0.4.4-Windows-x64.zip`, extract the entire package and run its `Install.cmd`. Keep the included license files with the plugin. / 生成された `release-stage` 内の `Install.cmd` を実行します。既にWindows用パッケージZIPをお持ちの場合は、全体を展開して同梱の `Install.cmd` を実行します。ライセンスファイルもプラグインと一緒に配置してください。
+3. In the generated `release-stage` folder, double-click `Install.cmd` and follow its prompts. For an existing packaged Windows ZIP such as `AI-Image-Bridge-0.4.5-Windows-x64.zip`, extract the entire package and run its `Install.cmd`. Keep the included license files with the plugin. / 生成された `release-stage` 内の `Install.cmd` を実行します。既にWindows用パッケージZIPをお持ちの場合は、全体を展開して同梱の `Install.cmd` を実行します。ライセンスファイルもプラグインと一緒に配置してください。
 4. Start CLIP STUDIO PAINT and open `Filter → AI Image Bridge (Compatibility SDK) → AI image editor...`. / CLIP STUDIO PAINTを起動し、`フィルター → AI Image Bridge (Compatibility SDK) → AI画像編集...`を開きます。
 5. Enter an API key and use the model-retrieval button. Confirm that image models appear before generating. / APIキーを入力してモデル取得ボタンを押し、画像モデルが表示されてから生成します。
 
-For updates, save your work and exit CLIP STUDIO PAINT. Download and extract the source ZIP, rebuild the package, and run its `Install.cmd`. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 更新前に作業を保存し、CLIP STUDIO PAINTを終了してください。ソースZIPを取得・展開し、導入用パッケージを作り直して `Install.cmd` を実行します。同じSDK版は上書き更新でき、再起動後はAPIキーを入力し直します。
+## Automatic updates / 起動時の自動更新
+
+Install v0.4.5 once with CLIP STUDIO PAINT closed. When PAINT initializes this plug-in, BridgeUpdate.exe checks the project's GitHub releases in the background. It accepts newer stable Windows x64 Compatibility SDK builds. Close PAINT normally to finish installation. The next session loads the new version. / 初回はクリスタを終了して v0.4.5 を導入します。以後はプラグインの読み込み時に GitHub で新版を確認します。対象は Windows x64 の互換SDK正式版です。作業を保存して普段どおりクリスタを終了すると更新を適用し、次の起動から使えます。
+
+The updater checks the release SHA-256, file hashes, version and SDK identity. It does not send your artwork or API keys. Failed downloads leave the current version in place. / 更新時は配布ZIPのSHA-256と各ファイルのハッシュ、版、SDKを確認します。原稿やAPIキーを更新先に送りません。ダウンロードに失敗したときも現在の版を使えます。
+
+Create an empty disable-auto-update.txt next to AIImageBridge.cpm to opt out. Remove it to resume. Check %LOCALAPPDATA%/AIImageBridge/startup-update.txt for status and the backups subfolder for prior files. / 停止したい場合は AIImageBridge.cpm の隣に空の disable-auto-update.txt を作り、再開時は取り除いてください。確認結果は %LOCALAPPDATA%/AIImageBridge/startup-update.txt に、旧版は同じ場所の backups に残ります。
+
+For manual updates, save your work and exit CLIP STUDIO PAINT. Download and extract the source ZIP, rebuild the package, and run its `Install.cmd`. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 手動更新前に作業を保存し、CLIP STUDIO PAINTを終了してください。ソースZIPを取得・展開し、導入用パッケージを作り直して `Install.cmd` を実行します。同じSDK版は上書き更新でき、再起動後はAPIキーを入力し直します。
 
 To remove the plugin, exit CLIP STUDIO PAINT and run the bundled `Uninstall.cmd`. Backups and user files are retained. / 削除する場合はCLIP STUDIO PAINTを終了し、同梱の`Uninstall.cmd`を実行します。バックアップと利用者のファイルは保持します。
 
@@ -240,7 +248,7 @@ The build script also builds and runs the ABI tests. The resulting plugin is `bu
 For a reproducible offline ZIP after building, use Python 3's standard library only: / ビルド後のオフラインZIP作成には、Python 3の標準ライブラリだけを使います。
 
 ```powershell
-python .\scripts\package_release.py --stage ..\release-stage --zip ..\AI-Image-Bridge-0.4.4-Windows-x64.zip
+python .\scripts\package_release.py --stage ..\release-stage --zip ..\AI-Image-Bridge-0.4.5-Windows-x64.zip
 python .\scripts\verify_package.py ..\release-stage
 ```
 
@@ -290,3 +298,5 @@ Runtime title, version label, log and user-agent version are generated from `VER
 クリスタの .clip を SVG・PSD・PNG に変換するWindows用の習作です。 / An experimental Windows converter for Clip Studio Paint files.
 
 - [GitHub](https://github.com/FURUYAN1234/clip-drop) · [note](https://note.com/happy_duck780/n/n8a38199a75db)
+
+[Update design / 自動更新の技術解説](https://github.com/FURUYAN1234/ai-image-bridge/blob/main/docs/startup-updates.md)

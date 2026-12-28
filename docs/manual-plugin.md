@@ -1,4 +1,4 @@
-# AI Image Bridge 0.4.4: Plugin manual / プラグインマニュアル
+# AI Image Bridge 0.4.5: Plugin manual / プラグインマニュアル
 
 The Gemini model menu offers Nano Banana 3 when your project has access. / プロジェクトで使える場合、Geminiモデルの一覧にNano Banana 3が表示されます。
 
@@ -80,3 +80,11 @@ During model lookup or image generation the red, white-text Emergency stop butto
 After API connection, emergency stop is visible at the top right (hidden during initial API setup). It is gray and disabled while idle or after a stop request, and enabled only during model discovery or generation. Window fitting scales the client area while retaining native title-bar dimensions. / 初期API設定中は緊急停止を隠し、接続後は右上に表示します。待機中・停止要求後はグレーで非活性、モデル取得・生成中だけ有効です。小さな画面ではタイトルバーの実寸を残して操作領域を縮小します。
 
 Previews contain the entire image within a visible frame and a 6-pixel inner gutter. Clicking the gutter does not add a position hint. Preview display does not crop or change source/output pixels. / プレビューは画像全体を枠と6pxの内余白に収めます。余白をクリックしても位置指定は付きません。表示の変更で元画像・出力画像を切り取りません。
+
+## Automatic updates / 起動時の自動更新
+
+Install v0.4.5 once with CLIP STUDIO PAINT closed. When PAINT initializes this plug-in, BridgeUpdate.exe checks the project's GitHub releases in the background. It accepts newer stable Windows x64 Compatibility SDK builds. Close PAINT normally to finish installation. The next session loads the new version. / 初回はクリスタを終了して v0.4.5 を導入します。以後はプラグインの読み込み時に GitHub で新版を確認します。対象は Windows x64 の互換SDK正式版です。作業を保存して普段どおりクリスタを終了すると更新を適用し、次の起動から使えます。
+
+The updater checks the release SHA-256, file hashes, version and SDK identity. It does not send your artwork or API keys. Failed downloads leave the current version in place. / 更新時は配布ZIPのSHA-256と各ファイルのハッシュ、版、SDKを確認します。原稿やAPIキーを更新先に送りません。ダウンロードに失敗したときも現在の版を使えます。
+
+Create an empty disable-auto-update.txt next to AIImageBridge.cpm to opt out. Remove it to resume. Check %LOCALAPPDATA%/AIImageBridge/startup-update.txt for status and the backups subfolder for prior files. / 停止したい場合は AIImageBridge.cpm の隣に空の disable-auto-update.txt を作り、再開時は取り除いてください。確認結果は %LOCALAPPDATA%/AIImageBridge/startup-update.txt に、旧版は同じ場所の backups に残ります。
