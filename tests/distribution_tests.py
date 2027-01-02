@@ -12,10 +12,10 @@ class BannerTests(unittest.TestCase):
    root=Path(folder);(root/'scripts').mkdir();shutil.copyfile(ROOT/'scripts/build_download_banner.py',root/'scripts/build_download_banner.py')
    (root/'VERSION').write_text('0.4.2\n');subprocess.run([sys.executable,str(root/'scripts/build_download_banner.py')],check=True)
    png=root/'docs/assets/download-button.png';svg=root/'docs/assets/download-button.svg';before=png.read_bytes()
-   self.assertEqual(png_banner_version(png),'0.4.2');self.assertIn('0.4.2 · Compatibility SDK',svg.read_text(encoding='utf-8'));self.assertIn('/archive/refs/heads/main.zip',svg.read_text(encoding="utf-8"))
+   self.assertEqual(png_banner_version(png),'0.4.2');self.assertIn('0.4.2 · Compatibility SDK',svg.read_text(encoding='utf-8'));self.assertIn('/releases/download/v0.4.2/AI-Image-Bridge-0.4.2-Windows-x64.zip',svg.read_text(encoding='utf-8'));self.assertNotIn('/archive/refs/heads/main.zip',svg.read_text(encoding="utf-8"))
    subprocess.run([sys.executable,str(root/'scripts/build_download_banner.py')],check=True);self.assertEqual(before,png.read_bytes())
    (root/'VERSION').write_text('0.4.3\n');subprocess.run([sys.executable,str(root/'scripts/build_download_banner.py')],check=True)
-   self.assertEqual(png_banner_version(png),'0.4.3');self.assertNotEqual(before,png.read_bytes());self.assertIn('0.4.3 · Compatibility SDK',svg.read_text(encoding='utf-8'));self.assertIn('/archive/refs/heads/main.zip',svg.read_text(encoding='utf-8'))
+   self.assertEqual(png_banner_version(png),'0.4.3');self.assertNotEqual(before,png.read_bytes());self.assertIn('0.4.3 · Compatibility SDK',svg.read_text(encoding='utf-8'));self.assertIn('/releases/download/v0.4.3/AI-Image-Bridge-0.4.3-Windows-x64.zip',svg.read_text(encoding='utf-8'));self.assertNotIn('/archive/refs/heads/main.zip',svg.read_text(encoding='utf-8'))
  def test_missing_or_invalid_metadata_fails(self):
   with tempfile.TemporaryDirectory() as folder:
    path=Path(folder)/'bad.png';path.write_bytes(b'not png')

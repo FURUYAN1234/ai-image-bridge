@@ -10,7 +10,11 @@ No local GPU model, Python, or ComfyUI is required. Bring your own API key with 
 
 Click an image button to open the download or guide. / 画像ボタンをクリックすると、ダウンロードや案内を開きます。
 
-[![ソースZIPを取得 / Download source ZIP — AI Image Bridge](docs/assets/download-button.png)](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip)
+[![Windows x64 配布用ZIPをダウンロード（v0.4.5） / Download Windows x64 ZIP (v0.4.5) — AI Image Bridge](docs/assets/download-button.png)](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.5/AI-Image-Bridge-0.4.5-Windows-x64.zip)
+
+[Download Windows x64 ZIP (v0.4.5) / Windows x64 配布用ZIP（v0.4.5）](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.5/AI-Image-Bridge-0.4.5-Windows-x64.zip) · [GitHub repository / 配布元（GitHubトップ）](https://github.com/FURUYAN1234/ai-image-bridge) · [Source ZIP for developers / 開発者向けソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip)
+
+**Distribution format / 配布形式について:** AI Image Bridge is a CLIP STUDIO PAINT plug-in distributed as a Windows x64 ZIP (`AI-Image-Bridge-0.4.5-Windows-x64.zip`, SHA-256: `ebec3eb9639429b93f224ff6c3eddf67a9c06f264cd7c7ea7f1a595f298e82d5`). There is no standalone `.exe` app download. Extract all files and run `Install.cmd` with CLIP STUDIO PAINT closed. **Do not run `BridgeUpdate.exe` directly** — it is an internal helper EXE invoked by the plug-in for startup update checks. / AI Image Bridge は Windows x64 用のクリスタ向けプラグインを ZIP で配布しており、単体 EXE 配布はありません。ZIP をすべて展開し、クリスタを終了してから `Install.cmd` を実行します。同梱の **`BridgeUpdate.exe` はプラグインの自動更新用補助EXEのため、直接起動して使わないでください。**
 
 [![note記事を読む / Read the note article — AI Image Bridge — Features & examples / 特徴・作例・始め方](docs/assets/note-article-button.png)](https://note.com/happy_duck780/n/n6747a089fce7)
 
@@ -77,7 +81,7 @@ The model receives the whole layer. The pink hint indicates an approximate posit
 
 | Edition / 版 | Download or route / 入手先と経路 | Status / 状況 |
 | --- | --- | --- |
-| Compatibility SDK build / 互換SDK版 | [Source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) · [v0.4.5 release notes / v0.4.5 更新履歴](https://github.com/FURUYAN1234/ai-image-bridge/blob/v0.4.5/docs/releases/v0.4.5.md) · [GitHub repository / GitHubリポジトリ](https://github.com/FURUYAN1234/ai-image-bridge) | Public distribution edition / 一般配布用の非公式SDK版 |
+| Compatibility SDK build / 互換SDK版 | [Windows x64 ZIP (v0.4.5) / Windows x64 配布用ZIP（v0.4.5）](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.5/AI-Image-Bridge-0.4.5-Windows-x64.zip) · [GitHub repository / 配布元（GitHubトップ）](https://github.com/FURUYAN1234/ai-image-bridge) · [v0.4.5 release notes / v0.4.5 更新履歴](https://github.com/FURUYAN1234/ai-image-bridge/blob/v0.4.5/docs/releases/v0.4.5.md) · [Source ZIP / 開発者向けソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) | Public distribution edition (ZIP only, no standalone EXE) / 一般配布用の非公式SDK版（ZIP配布のみ・単体EXEなし） |
 
 The Windows release uses the independently published SDPlugin compatibility interface. Install.cmd validates the release manifest and the Compatibility SDK identity embedded in the plug-in. / Windows版は公開されているSDPlugin互換インターフェースを使います。Install.cmdは配布マニフェストとプラグイン本体の互換SDK識別情報を確認します。
 
@@ -99,10 +103,11 @@ A ChatGPT subscription does not include OpenAI API usage. API requests can incur
 
 
 1. Save open work and exit CLIP STUDIO PAINT. / 作業を保存し、CLIP STUDIO PAINTを終了します。
-2. Download the [source ZIP / ソースZIP](https://github.com/FURUYAN1234/ai-image-bridge/archive/refs/heads/main.zip) and extract it. Build and package it on Windows by following [Build from source / ソースからビルド](#build-from-source--ソースからビルド). / ZIP全体を展開し、Windowsで「ソースからビルド」の手順に従って導入用パッケージを作ります。
-3. In the generated `release-stage` folder, double-click `Install.cmd` and follow its prompts. For an existing packaged Windows ZIP such as `AI-Image-Bridge-0.4.5-Windows-x64.zip`, extract the entire package and run its `Install.cmd`. Keep the included license files with the plugin. / 生成された `release-stage` 内の `Install.cmd` を実行します。既にWindows用パッケージZIPをお持ちの場合は、全体を展開して同梱の `Install.cmd` を実行します。ライセンスファイルもプラグインと一緒に配置してください。
-4. Start CLIP STUDIO PAINT and open `Filter → AI Image Bridge (Compatibility SDK) → AI image editor...`. / CLIP STUDIO PAINTを起動し、`フィルター → AI Image Bridge (Compatibility SDK) → AI画像編集...`を開きます。
-5. Enter an API key and use the model-retrieval button. Confirm that image models appear before generating. / APIキーを入力してモデル取得ボタンを押し、画像モデルが表示されてから生成します。
+2. [Download the Windows ZIP / Windows用ZIPをダウンロード](https://github.com/FURUYAN1234/ai-image-bridge/releases/download/v0.4.5/AI-Image-Bridge-0.4.5-Windows-x64.zip). Right-click and choose **Extract All**. No build is required. / ZIPを右クリックし「すべて展開」を選びます。ビルドは不要です。
+3. In the extracted folder, double-click `Install.cmd` and follow its prompts. Keep the included license files with the plugin. **Do not double-click `BridgeUpdate.exe` directly** — it is an internal updater helper started automatically by the plug-in. / 展開したフォルダー内の `Install.cmd` をダブルクリックして案内に従います。ライセンスファイルも一緒に保持してください。同梱の **`BridgeUpdate.exe` はプラグイン側が自動更新に使う補助EXEのため、直接実行しないでください。**
+4. Windows may warn again after an update. Check the source and ZIP checksum. If a threat is detected or you are unsure, stop. Keep security protections on. / 初回に許可しても、更新後などにWindowsの警告が再び表示されることがあります。配布元とZIPの照合値を確認し、脅威が検出された場合や判断に迷う場合は実行を中止してください。保護機能を無効にしたり、除外設定を追加したりしないでください。 Follow your organization’s script policies. / スクリプトの実行が制限されている場合は組織の規定に従ってください。
+5. Start CLIP STUDIO PAINT and open `Filter → AI Image Bridge (Compatibility SDK) → AI image editor...`. / CLIP STUDIO PAINTを起動し、`フィルター → AI Image Bridge (Compatibility SDK) → AI画像編集...`を開きます。
+6. Enter an API key and use the model-retrieval button. Confirm that image models appear before generating. / APIキーを入力してモデル取得ボタンを押し、画像モデルが表示されてから生成します。
 
 ## Automatic updates / 起動時の自動更新
 
@@ -112,7 +117,7 @@ The updater checks the release SHA-256, file hashes, version and SDK identity. I
 
 Create an empty disable-auto-update.txt next to AIImageBridge.cpm to opt out. Remove it to resume. Check %LOCALAPPDATA%/AIImageBridge/startup-update.txt for status and the backups subfolder for prior files. / 停止したい場合は AIImageBridge.cpm の隣に空の disable-auto-update.txt を作り、再開時は取り除いてください。確認結果は %LOCALAPPDATA%/AIImageBridge/startup-update.txt に、旧版は同じ場所の backups に残ります。
 
-For manual updates, save your work and exit CLIP STUDIO PAINT. Download and extract the source ZIP, rebuild the package, and run its `Install.cmd`. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 手動更新前に作業を保存し、CLIP STUDIO PAINTを終了してください。ソースZIPを取得・展開し、導入用パッケージを作り直して `Install.cmd` を実行します。同じSDK版は上書き更新でき、再起動後はAPIキーを入力し直します。
+For manual updates, save your work and exit CLIP STUDIO PAINT. Download and extract the latest Windows release ZIP (`AI-Image-Bridge-0.4.5-Windows-x64.zip` for v0.4.5), then run its `Install.cmd` (or rebuild from source if you build locally). Do not run `BridgeUpdate.exe` directly. It replaces the installed files for the same SDK edition without a separate uninstall. Re-enter your API key after restarting. / 手動更新前に作業を保存し、CLIP STUDIO PAINTを終了してください。最新の Windows 配布用ZIP（v0.4.5では `AI-Image-Bridge-0.4.5-Windows-x64.zip`）を取得して「すべて展開」し、`Install.cmd` を実行します（自前ビルドする場合のみソースから作成）。`BridgeUpdate.exe` は直接起動しないでください。同じSDK版は上書き更新でき、再起動後はAPIキーを入力し直します。
 
 To remove the plugin, exit CLIP STUDIO PAINT and run the bundled `Uninstall.cmd`. Backups and user files are retained. / 削除する場合はCLIP STUDIO PAINTを終了し、同梱の`Uninstall.cmd`を実行します。バックアップと利用者のファイルは保持します。
 
@@ -277,7 +282,7 @@ Use a new or empty staging directory. The package records every file hash and us
 | Japanese Song Creation / 日本語おまかせ作曲（LM Studio × YuE2） | Lyrics and song creation / 歌詞・歌の制作 | [GitHub](https://github.com/FURUYAN1234/ComfyUI-YuE2-Japanese) · [Guide / 解説](https://note.com/happy_duck780/n/n57df44cf7fd2) |
 | Japanese Narration / 日本語おまかせナレーション | Voice consultation and speech synthesis / 声の相談・音声生成 | [GitHub](https://github.com/FURUYAN1234/ComfyUI-Local-Narration-Japanese) · [Guide / 解説](https://note.com/happy_duck780/n/nda7ed302d544) |
 | MangaScreen JP / 日本語操作・原寸出力対応版 | Manga lines, fills and screentones / 漫画の線画・ベタ・網点処理 | [GitHub](https://github.com/FURUYAN1234/ComfyUI-MangaScreen-JP) · [Guide / 解説](https://note.com/happy_duck780/n/n5c89a250fb82) |
-| AI Usage / 残量（旧：Codex Usage） | Windows AI usage overlay (Codex, Antigravity, Claude, Muse Code) / Codex・Antigravity・Claude・Muse Codeの残量表示ツール | [GitHub](https://github.com/FURUYAN1234/codex-usage-overlay) · [Guide / 解説](https://note.com/happy_duck780/n/n98e53f17d74a) |
+| AI Usage / 残量（旧：Codex Usage） | Windows AI usage overlay (Codex, Antigravity, Claude, Muse Code) / Codex・Antigravity・Claude・Muse Codeの残量表示ツール | [GitHub](https://github.com/FURUYAN1234/codex-usage-overlay) · [Guide / 解説](https://note.com/happy_duck780/n/n75393114c6c7) |
 | Local Handoff MCP / ローカルの作業引き継ぎ | Resume work between Codex and Antigravity in the same project folder / 同じ作業フォルダーでCodexとAntigravityの作業を引き継ぐ | [GitHub](https://github.com/FURUYAN1234/local-handoff-mcp) · [Guide / 解説](https://note.com/happy_duck780/n/n806c7bc6de94) |
 | AI Tracer Nazori-kun / AIトレーサー なぞり君 | Replay inking and original-color fills in a browser / ブラウザーでペン入れと元色の彩色を再生 | [Web app / 公開アプリ](https://furuyan1234.github.io/ai-tracer-nazori-kun/) · [GitHub](https://github.com/FURUYAN1234/ai-tracer-nazori-kun) · [Guide / 解説](https://note.com/happy_duck780/n/n75301de9493a) |
 
